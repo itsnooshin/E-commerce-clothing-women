@@ -1,4 +1,7 @@
-import { Box, Grid, Typography, TextField } from "@mui/material";
+"use client";
+
+import { useState } from "react";
+import { Box, Grid, Typography, TextField, IconButton } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import InputAdornment from "@mui/material/InputAdornment";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -8,10 +11,28 @@ import FacebookOutlinedIcon from "@mui/icons-material/FacebookOutlined";
 import PinterestIcon from "@mui/icons-material/Pinterest";
 import TwitterIcon from "@mui/icons-material/Twitter";
 import CopyrightIcon from "@mui/icons-material/Copyright";
-import FooterGridMobile from "./FooterGridMobile";
 import Link from "next/link";
 
 function FooterGridDesktop() {
+  // Replace with your Gmail address
+  const YOUR_GMAIL = "yourname@gmail.com";
+
+  const [email, setEmail] = useState("");
+  const [agreed, setAgreed] = useState(true);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email || !agreed) return;
+
+    const subject = encodeURIComponent("New VIP Newsletter Signup");
+    const body = encodeURIComponent(`Please add ${email} to the VIP drop list.`);
+    window.location.href = `mailto:${YOUR_GMAIL}?subject=${subject}&body=${body}`;
+
+    setSubmitted(true);
+    setEmail("");
+  };
+
   return (
     <Grid container spacing={3}>
       <Grid item xs={12} sm={8} md={6}>
@@ -32,29 +53,60 @@ function FooterGridDesktop() {
             }}
           >
             <Typography variant="h6" sx={{ fontWeight: "600" }}>
-              Join our club, get 15% off for your Birthday
+              Join our club for exclusive drops &amp; early access
             </Typography>
-            <form>
-              <TextField
-                placeholder="Enter your name"
+
+            {submitted ? (
+              <Typography
                 sx={{
-                  width: "100%",
-                  "& fieldset": {
-                    borderColor: "#ffff",
-                  },
+                  backgroundColor: "#2b2b2b",
+                  border: "1px solid #ffffff",
+                  padding: "14px 16px",
+                  fontWeight: "600",
                 }}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <ArrowForwardIcon sx={{ color: "#ffff" }} />
-                    </InputAdornment>
-                  ),
-                }}
-              />
-            </form>
+              >
+                Thanks! Send the pre-filled email in your mail app to confirm your spot.
+              </Typography>
+            ) : (
+              <form onSubmit={handleSubmit}>
+                <TextField
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  sx={{
+                    width: "100%",
+                    input: { color: "#ffffff" },
+                    "& fieldset": {
+                      borderColor: "#ffffff",
+                    },
+                    "&:hover fieldset": {
+                      borderColor: "#ffffff",
+                    },
+                  }}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <IconButton type="submit" edge="end">
+                          <ArrowForwardIcon sx={{ color: "#ffffff" }} />
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </form>
+            )}
+
             <FormControlLabel
-              control={<Checkbox />}
-              label="By Submittng your email, you agree to receive advertising emails from Modimal."
+              control={
+                <Checkbox
+                  checked={agreed}
+                  onChange={(e) => setAgreed(e.target.checked)}
+                  sx={{ color: "#ffffff", "&.Mui-checked": { color: "#ffffff" } }}
+                />
+              }
+              label="By submitting your email, you agree to receive drop alerts and emails from us."
               sx={{
                 "& .MuiFormControlLabel-label": {
                   fontWeight: "600",
@@ -81,11 +133,12 @@ function FooterGridDesktop() {
 
             <Box sx={{ display: "flex", gap: "10px" }}>
               <CopyrightIcon />
-              <Typography>2023 modimal. All Rights Reserved.</Typography>
+              <Typography>2026 All Rights Reserved.</Typography>
             </Box>
           </Box>
         </Box>
       </Grid>
+
       <Grid item xs={6} sm={4} md={2}>
         <Box
           sx={{
@@ -97,17 +150,18 @@ function FooterGridDesktop() {
           }}
         >
           <Typography variant="h6" sx={{ fontWeight: "600" }}>
-            Help & Support
+            Explore
           </Typography>
 
           <Typography>Collection</Typography>
           <Typography>Sustainability</Typography>
           <Typography>Privacy Policy</Typography>
           <Typography>Support System</Typography>
-          <Typography>Terms & Condition</Typography>
+          <Typography>Terms &amp; Condition</Typography>
           <Typography>Copyright Notice</Typography>
         </Box>
       </Grid>
+
       <Grid item xs={12} sm={4} md={2}>
         <Box
           sx={{
@@ -119,19 +173,18 @@ function FooterGridDesktop() {
           }}
         >
           <Typography variant="h6" sx={{ fontWeight: "600" }}>
-            Help & Support
+            Help &amp; Support
           </Typography>
 
-          <Typography>Orders & Shipping</Typography>
-          <Typography>Returns & Refunds</Typography>
           <Link href="/faq">
-            <Typography sx={{ color: "#ffff" }}>FAQs</Typography>
+            <Typography sx={{ color: "#ffffff" }}>FAQs</Typography>
           </Link>
           <Link href="/contact-us">
-            <Typography sx={{ color: "#ffff" }}>Contact Us</Typography>
+            <Typography sx={{ color: "#ffffff" }}>Contact Us</Typography>
           </Link>
         </Box>
       </Grid>
+
       <Grid item xs={12} sm={4} md={2}>
         <Box
           sx={{
@@ -143,10 +196,10 @@ function FooterGridDesktop() {
           }}
         >
           <Typography variant="h6" sx={{ fontWeight: "600" }}>
-            Modimal Club
+            VIP Club
           </Typography>
 
-          <Typography>Careers</Typography>
+          <Typography>Lookbook</Typography>
           <Typography>Visit Us</Typography>
         </Box>
       </Grid>
